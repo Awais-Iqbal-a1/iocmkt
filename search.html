@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search — IOCMKT</title>
+  <meta name="description" content="Search articles on IOCMKT." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-date" id="todayDate"></span>
+      <div class="topbar-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="index.html#newsletter">Newsletter</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">IO</span>
+        <span>IOCMKT<span style="color:var(--accent)">.</span></span>
+      </a>
+      <div class="masthead-tag">Indian Oil Corporation Marketing — Explained</div>
+      <div class="header-actions">
+        <button class="search-toggle" id="searchToggle" aria-label="Search articles">⌕</button>
+        <a class="btn btn-primary" href="index.html#newsletter">Subscribe</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="navbar">
+    <div class="container">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="category.html?cat=business">Business</a></li>
+        <li><a href="category.html?cat=technology">Technology</a></li>
+        <li><a href="category.html?cat=lifestyle">Lifestyle</a></li>
+        <li><a href="category.html?cat=health">Health</a></li>
+        <li><a href="category.html?cat=law">IOCMKT Law</a></li>
+        <li><a href="category.html?cat=blog">IOCMKT Blog</a></li>
+      </ul>
+      <a class="btn btn-outline" href="contact.html" style="padding:9px 18px;font-size:0.85rem;">Write to us</a>
+    </div>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay">
+    <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+    <div class="search-box">
+      <form id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="Search articles…" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Search</h1>
+        <p id="resultCount">Search across all stories.</p>
+        <div style="max-width:560px;margin-top:24px;">
+          <div class="search-box" style="box-shadow:none;border:1.5px solid var(--line);">
+            <form id="pageSearchForm" role="search" style="display:flex;gap:10px;">
+              <input type="search" id="pageSearch" placeholder="Type to search…" autocomplete="off" style="flex:1;border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;font:inherit;font-size:1rem;outline:none;" />
+              <button class="btn btn-primary" type="submit">Go</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="article-grid" id="searchGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" style="color:var(--white);">
+            <span class="logo-mark">IO</span>
+            <span>IOCMKT<span style="color:var(--accent)">.</span></span>
+          </a>
+          <p>Independent journalism explaining Indian Oil Corporation Marketing and the stories shaping India's energy and business landscape.</p>
+        </div>
+        <div>
+          <h4>Sections</h4>
+          <ul id="footerCats"></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="about.html#privacy">Privacy Policy</a></li>
+            <li><a href="about.html#terms">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> IOCMKT. All rights reserved.</span>
+        <span>Independent publication — not affiliated with Indian Oil Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

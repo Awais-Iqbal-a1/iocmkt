@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IOCMKT — Indian Oil Corporation Marketing Explained | News, Business & Insights</title>
+  <meta name="description" content="IOCMKT (Indian Oil Corporation Marketing) explained — plus business, technology, lifestyle, health and law articles for curious Indians." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-date" id="todayDate"></span>
+      <div class="topbar-links">
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Masthead ===== -->
+  <header class="masthead">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">IO</span>
+        <span>IOCMKT<span style="color:var(--accent)">.</span></span>
+      </a>
+      <div class="masthead-tag">Indian Oil Corporation Marketing — Explained</div>
+      <div class="header-actions">
+        <button class="search-toggle" id="searchToggle" aria-label="Search articles">⌕</button>
+        <a class="btn btn-primary" href="#newsletter">Subscribe</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="category.html?cat=business">Business</a></li>
+        <li><a href="category.html?cat=technology">Technology</a></li>
+        <li><a href="category.html?cat=lifestyle">Lifestyle</a></li>
+        <li><a href="category.html?cat=health">Health</a></li>
+        <li><a href="category.html?cat=law">IOCMKT Law</a></li>
+        <li><a href="category.html?cat=blog">IOCMKT Blog</a></li>
+      </ul>
+      <a class="btn btn-outline" href="contact.html" style="padding:9px 18px;font-size:0.85rem;">Write to us</a>
+    </div>
+  </nav>
+
+  <!-- ===== Search overlay ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <button class="search-close" id="searchClose" aria-label="Close search">✕</button>
+    <div class="search-box">
+      <form id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="Search articles…" autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ===== Hero — featured article centered ===== -->
+    <section class="hero hero-centered">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+        <span class="fuel-drop drop-1">⛽</span>
+        <span class="fuel-drop drop-2">🛢️</span>
+        <span class="fuel-drop drop-3">⚡</span>
+      </div>
+      <div class="container">
+        <div class="hero-inner">
+          <span class="eyebrow hero-anim" id="heroEyebrow">Featured story</span>
+          <h1 class="hero-anim" id="heroTitle"></h1>
+          <p class="hero-anim" id="heroExcerpt"></p>
+          <div class="hero-meta hero-anim" id="heroMeta"></div>
+          <div class="hero-buttons hero-anim">
+            <a class="btn btn-accent" id="heroLink" href="#">Read the full story →</a>
+            <a class="watch-link" href="#latest">
+              <span class="play-button" aria-hidden="true">▶</span>
+              <span>Latest stories</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Trust strip ===== -->
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <p>Topics we cover</p>
+        <span class="brand">Business</span>
+        <span class="brand">Technology</span>
+        <span class="brand">Lifestyle</span>
+        <span class="brand">Health</span>
+        <span class="brand">Law</span>
+      </div>
+    </div>
+
+    <!-- ===== Latest ===== -->
+    <section class="section" id="latest" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Fresh off the press</span>
+            <h2>Latest stories</h2>
+          </div>
+          <a class="section-link" href="category.html">View all →</a>
+        </div>
+        <div class="article-grid" id="latestGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Category sections ===== -->
+    <section class="section" style="background:var(--bg-soft);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Browse by topic</span>
+            <h2>Sections</h2>
+          </div>
+        </div>
+        <div id="categorySections"></div>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="newsletter" id="newsletter">
+      <div class="container">
+        <div>
+          <h2>Get IOCMKT explainers in your inbox</h2>
+          <p>One thoughtful email a week — no spam, unsubscribe anytime.</p>
+        </div>
+        <form id="newsletterForm">
+          <input type="email" required placeholder="you@example.com" aria-label="Email address" />
+          <button class="btn btn-accent" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="index.html" style="color:var(--white);">
+            <span class="logo-mark">IO</span>
+            <span>IOCMKT<span style="color:var(--accent)">.</span></span>
+          </a>
+          <p>Independent journalism explaining Indian Oil Corporation Marketing and the stories shaping India's energy and business landscape.</p>
+        </div>
+        <div>
+          <h4>Sections</h4>
+          <ul id="footerCats"></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="index.html#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="about.html#privacy">Privacy Policy</a></li>
+            <li><a href="about.html#terms">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> IOCMKT. All rights reserved.</span>
+        <span>Independent publication — not affiliated with Indian Oil Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
