@@ -13,12 +13,6 @@
   --accent: #e07b1f;
   --accent-dark: #b95f10;
   --accent-soft: #fdf1e3;
-  --teal: #0e9f8a;
-  --teal-soft: #e2f5f1;
-  --violet: #7c5cff;
-  --violet-soft: #efebff;
-  --rose: #e0457b;
-  --rose-soft: #fce9f0;
   --white: #ffffff;
   --radius: 14px;
   --shadow: 0 10px 30px rgba(11, 31, 58, 0.08);
@@ -116,7 +110,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .nav-links a.active { color: var(--accent); }
 .nav-links a.active::after {
   content: ""; display: block; height: 3px; border-radius: 2px; margin-top: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--teal), var(--violet));
+  background: linear-gradient(90deg, #FF9933, #138808);
 }
 .menu-toggle { display: none; font-size: 1.4rem; padding: 6px 10px; }
 
@@ -150,9 +144,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(700px 400px at 85% 8%, rgba(14, 159, 138, 0.12), transparent 60%),
-    radial-gradient(700px 420px at 8% 85%, rgba(124, 92, 255, 0.1), transparent 60%),
-    radial-gradient(900px 480px at 50% -20%, rgba(224, 123, 31, 0.16), transparent 60%),
+    radial-gradient(900px 480px at 50% -20%, rgba(224, 123, 31, 0.14), transparent 60%),
     linear-gradient(180deg, var(--bg-soft), var(--white));
   padding: 84px 0 76px;
 }
@@ -166,14 +158,14 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 }
 .hero-inner h1 em {
   font-style: italic;
-  background: linear-gradient(90deg, var(--accent), var(--teal), var(--violet), var(--rose), var(--accent));
-  background-size: 300% auto;
+  background: linear-gradient(90deg, var(--accent), #ff9d5c, var(--accent));
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 6s linear infinite;
+  animation: shimmer 5s linear infinite;
 }
-@keyframes shimmer { to { background-position: 300% center; } }
+@keyframes shimmer { to { background-position: 200% center; } }
 .hero-inner > p {
   font-size: 1.1rem; color: var(--muted); max-width: 60ch;
   margin: 0 auto 26px; line-height: 1.7;
@@ -191,9 +183,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   animation: orbFloat 14s ease-in-out infinite;
 }
 .orb-1 { width: 340px; height: 340px; background: #ffd9b8; top: -120px; left: 8%; }
-.orb-2 { width: 280px; height: 280px; background: #c8f0e9; top: 30%; right: 6%; animation-delay: -5s; }
-.orb-3 { width: 220px; height: 220px; background: #ddd0ff; bottom: -100px; left: 42%; animation-delay: -9s; }
-.orb-4 { width: 180px; height: 180px; background: #fbd3e2; top: 55%; left: 55%; animation-delay: -3s; }
+.orb-2 { width: 280px; height: 280px; background: #cfe0ff; top: 30%; right: 6%; animation-delay: -5s; }
+.orb-3 { width: 220px; height: 220px; background: #ffe9c9; bottom: -100px; left: 42%; animation-delay: -9s; }
 .fuel-drop {
   position: absolute; font-size: 1.6rem; opacity: 0.35;
   animation: dropFloat 9s ease-in-out infinite;
@@ -327,8 +318,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
   display: grid; place-items: center; color: rgba(255,255,255,0.85); font-size: 2.2rem;
 }
 .article-thumb .cat-tag {
-  position: absolute; top: 12px; left: 12px;
-  background: linear-gradient(90deg, var(--accent), var(--rose)); color: var(--white);
+  position: absolute; top: 12px; left: 12px; background: var(--accent); color: var(--white);
   font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
   padding: 5px 10px; border-radius: 6px;
 }
@@ -449,11 +439,33 @@ footer { background: var(--navy); color: #b9c6da; padding: 56px 0 30px; }
   .hero { padding: 44px 0 40px; }
 }
 
-/* ---------- Color accents ---------- */
+/* ---------- Indian flag accents ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 200;
+  background: linear-gradient(90deg, #FF9933 0%, #138808 100%);
+  box-shadow: 0 1px 6px rgba(255, 153, 51, 0.55);
+}
+.hero::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+  background: linear-gradient(180deg, #FF9933 0 33.4%, #ffffff 33.4% 66.7%, #138808 66.7%);
+  border-right: 1px solid var(--line);
+}
+.flag-wrap {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  width: 132px; opacity: 0.92; filter: drop-shadow(0 12px 26px rgba(11, 31, 58, 0.2));
+}
+.flag-svg {
+  width: 100%; height: auto; display: block;
+  transform-box: fill-box; transform-origin: left center;
+  animation: flagSway 5.5s ease-in-out infinite;
+}
+@keyframes flagSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.4deg); }
+}
 .eyebrow::before {
   content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px;
-  border-radius: 2px;
-  background: linear-gradient(135deg, var(--accent) 50%, var(--teal) 50%);
+  border-radius: 2px; background: linear-gradient(135deg, #FF9933 50%, #138808 50%);
   vertical-align: 1px;
 }
 
@@ -501,8 +513,8 @@ footer { background: var(--navy); color: #b9c6da; padding: 56px 0 30px; }
 .newsletter { position: relative; overflow: hidden; }
 .newsletter::before {
   content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-  background: linear-gradient(90deg, var(--accent), var(--teal), var(--violet), var(--accent));
-  background-size: 300% 100%; animation: flagSlide 6s linear infinite;
+  background: linear-gradient(90deg, #FF9933, #138808, #FF9933);
+  background-size: 200% 100%; animation: flagSlide 5s linear infinite;
 }
 @keyframes flagSlide { to { background-position: -200% 0; } }
 

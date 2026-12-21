@@ -161,6 +161,19 @@
       e.preventDefault();
       if (input && input.value.trim()) window.location.href = "search.html?q=" + encodeURIComponent(input.value.trim());
     });
+
+    // Tricolor scroll progress bar
+    const progress = document.getElementById("scrollProgress");
+    if (progress) {
+      const updateProgress = function () {
+        const el = document.documentElement;
+        const max = el.scrollHeight - el.clientHeight;
+        progress.style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + "%";
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    }
   }
 
   /* ---------- Homepage ---------- */
