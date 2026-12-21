@@ -96,17 +96,17 @@
       </div>
       <div class="container">
         <div class="hero-inner">
-          <span class="eyebrow hero-anim" id="heroEyebrow">Featured story</span>
-          <h1 class="hero-anim" id="heroTitle"></h1>
-          <p class="hero-anim" id="heroExcerpt"></p>
-          <div class="hero-meta hero-anim" id="heroMeta"></div>
+          <span class="eyebrow hero-anim">Independent energy journalism</span>
+          <h1 class="hero-anim">IOCMKT, <em>explained properly.</em></h1>
+          <p class="hero-anim">Indian Oil Corporation Marketing — decoded. Clear, verified explainers on LPG services, subsidies, fuels and the business of energy in India.</p>
           <div class="hero-buttons hero-anim">
-            <a class="btn btn-accent" id="heroLink" href="#">Read the full story →</a>
-            <a class="watch-link" href="#latest">
+            <a class="btn btn-accent" href="#featured">Read the flagship story</a>
+            <a class="watch-link" href="#insights">
               <span class="play-button" aria-hidden="true">▶</span>
-              <span>Latest stories</span>
+              <span>Browse all articles</span>
             </a>
           </div>
+          <div class="hero-stats hero-anim" style="animation-delay:.68s" id="heroStats"></div>
         </div>
       </div>
     </section>
@@ -123,44 +123,57 @@
       </div>
     </div>
 
-    <!-- ===== Latest ===== -->
-    <section class="section" id="latest" style="padding-top:0;">
+    <!-- ===== Flagship featured story ===== -->
+    <section class="section" id="featured">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Fresh off the press</span>
-            <h2>Latest stories</h2>
+            <span class="eyebrow">Editor's pick</span>
+            <h2>Flagship explainer</h2>
           </div>
-          <a class="section-link" href="category.html">View all →</a>
+          <a class="section-link" href="category.html?cat=blog">IOCMKT Blog →</a>
         </div>
-        <div class="article-grid" id="latestGrid"></div>
+        <article class="featured-card" id="featuredCard"></article>
       </div>
     </section>
 
-    <!-- ===== Blog / Explainers ===== -->
-    <section class="section" id="blog" style="padding-top:0;">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="eyebrow">From the desk</span>
-            <h2>IOCMKT Blog</h2>
-          </div>
-          <a class="section-link" href="category.html?cat=blog">View all →</a>
-        </div>
-        <div class="blog-grid" id="blogGrid"></div>
-      </div>
-    </section>
-
-    <!-- ===== Category sections ===== -->
+    <!-- ===== Sections ===== -->
     <section class="section" style="background:var(--bg-soft);">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow">Browse by topic</span>
-            <h2>Sections</h2>
+            <h2>Our sections</h2>
           </div>
         </div>
-        <div id="categorySections"></div>
+        <div class="cat-cards" id="catCards"></div>
+      </div>
+    </section>
+
+    <!-- ===== Insights ===== -->
+    <section class="section" id="insights">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Latest insights</span>
+            <h2>Recent stories</h2>
+          </div>
+          <a class="section-link" href="category.html">View all →</a>
+        </div>
+        <div class="insight-list" id="insightList"></div>
+      </div>
+    </section>
+
+    <!-- ===== Writers ===== -->
+    <section class="section" style="background:var(--bg-soft);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Our writers</span>
+            <h2>Experts behind the desk</h2>
+          </div>
+        </div>
+        <div class="writer-row" id="writerRow"></div>
       </div>
     </section>
 

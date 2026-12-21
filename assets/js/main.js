@@ -57,26 +57,68 @@
     );
   }
 
-  function blogItem(article) {
+  var CAT_STYLE = {
+    business:   { emoji: "💼", bg: "linear-gradient(135deg,#16304f,#0b1f3a)" },
+    technology: { emoji: "💻", bg: "linear-gradient(135deg,#0e9f8a,#0a5f52)" },
+    lifestyle:  { emoji: "☕", bg: "linear-gradient(135deg,#e07b1f,#a34d10)" },
+    health:     { emoji: "❤️", bg: "linear-gradient(135deg,#e0457b,#8f2350)" },
+    law:        { emoji: "⚖️", bg: "linear-gradient(135deg,#7c5cff,#4b2fb0)" },
+    blog:       { emoji: "✍️", bg: "linear-gradient(135deg,#e07b1f,#e0457b)" },
+  };
+
+  function catCard(c) {
+    var st = CAT_STYLE[c.slug] || { emoji: "📰", bg: "linear-gradient(135deg,#16304f,#0b1f3a)" };
+    var n = articlesByCategory(c.slug).length;
     return (
-      '<article class="blog-item">' +
-        '<a class="blog-thumb" href="' + articleUrl(article.slug) + '" aria-label="' + esc(article.title) + '">' +
-          (article.thumb || "📰") +
-        "</a>" +
-        "<div>" +
-          '<span class="blog-tag">IOCMKT Blog</span>' +
-          "<h3><a href=\"" + articleUrl(article.slug) + '">' + esc(article.title) + "</a></h3>" +
-          "<p>" + esc(article.excerpt) + "</p>" +
-          '<div class="article-meta">' +
-            '<span class="author">' + esc(authorName(article.author)) + "</span>" +
-            "<span>·</span>" +
-            "<time>" + formatDate(article.date) + "</time>" +
-            "<span>·</span>" +
-            "<span>" + article.readTime + " min read</span>" +
-          "</div>" +
-        "</div>" +
-      "</article>"
+      '<a class="cat-card" href="' + categoryUrl(c.slug) + '">' +
+        '<span class="cc-bg" style="background:' + st.bg + '"></span>' +
+        '<span class="cc-go" aria-hidden="true">↗</span>' +
+        '<span class="cc-emoji" aria-hidden="true">' + st.emoji + "</span>" +
+        "<h3>" + esc(c.name) + "</h3>" +
+        '<span class="cc-count">' + n + " article" + (n === 1 ? "" : "s") + "</span>" +
+      "</a>"
     );
+  }
+
+  function insightRow(a) {
+    return (
+      '<a class="insight-row" href="' + articleUrl(a.slug) + '">' +
+        '<div class="ir-meta">' +
+          '<div class="ir-cat">' + esc(categoryName(a.category)) + "</div>" +
+          '<div class="ir-date">' + formatDate(a.date) + " · " + a.readTime + " min read</div>" +
+        "</div>" +
+        "<div>" +
+          "<h3>" + esc(a.title) + "</h3>" +
+          '<p class="ir-excerpt">' + esc(a.excerpt) + "</p>" +
+        "</div>" +
+        '<div class="ir-thumb" aria-hidden="true">' + (a.thumb || "📰") + "</div>" +
+      "</a>"
+    );
+  }
+
+  function writerCard(a) {
+    var initials = a.name.split(" ").map(function (w) { return w.charAt(0); }).slice(0, 2).join("").toUpperCase();
+    return (
+      '<div class="writer-card">' +
+        '<div class="writer-avatar" aria-hidden="true">' + esc(initials) + "</div>" +
+        "<h3>" + esc(a.name) + "</h3>" +
+        '<div class="role">' + esc(a.role) + "</div>" +
+      "</div>"
+    );
+  }
+
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (isNaN(target)) return;
+    var dur = 1300, start = null;
+    function tick(now) {
+      if (!start) start = now;
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 
   /* ---------- Global chrome ---------- */
@@ -182,55 +224,70 @@
     const featured = ARTICLES.find(function (a) { return a.featured; }) || ARTICLES[0];
     if (!featured) return;
 
-    const eyebrow = document.getElementById("heroEyebrow");
-    const title = document.getElementById("heroTitle");
-    const excerpt = document.getElementById("heroExcerpt");
-    const meta = document.getElementById("heroMeta");
-    const link = document.getElementById("heroLink");
-
-    if (eyebrow) eyebrow.textContent = "Featured — " + categoryName(featured.category);
-    if (title) {
-      title.innerHTML = esc(featured.title);
-      document.title = featured.title + " — IOCMKT";
-    }
-    if (excerpt) excerpt.textContent = featured.excerpt;
-    if (meta) {
-      meta.innerHTML =
-        '<span class="author">By ' + esc(authorName(featured.author)) + "</span>" +
-        "<span>·</span><time>" + formatDate(featured.date) + "</time>" +
-        "<span>·</span><span>" + featured.readTime + " min read</span>" +
-        '<span>·</span><a href="' + categoryUrl(featured.category) + '" style="color:var(--accent);font-weight:700">' + esc(categoryName(featured.category)) + "</a>";
-    }
-    if (link) link.href = articleUrl(featured.slug);
-
-    const latest = ARTICLES.filter(function (a) { return a.slug !== featured.slug; })
-      .sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 6);
-    const grid = document.getElementById("latestGrid");
-    if (grid) grid.innerHTML = latest.map(articleCard).join("");
-
-    const blogGrid = document.getElementById("blogGrid");
-    if (blogGrid) {
-      const posts = articlesByCategory("blog")
-        .slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 4);
-      blogGrid.innerHTML = posts.map(blogItem).join("");
+    // Flagship featured card
+    const fc = document.getElementById("featuredCard");
+    if (fc) {
+      fc.innerHTML =
+        '<div class="fc-visual" aria-hidden="true">' + (featured.thumb || "📰") + "</div>" +
+        '<div class="fc-body">' +
+          '<span class="fc-tag">' + esc(categoryName(featured.category)) + " — Flagship</span>" +
+          '<h3><a href="' + articleUrl(featured.slug) + '">' + esc(featured.title) + "</a></h3>" +
+          "<p>" + esc(featured.excerpt) + "</p>" +
+          '<div class="fc-meta">' +
+            '<span class="author">By ' + esc(authorName(featured.author)) + "</span>" +
+            "<span>·</span><time>" + formatDate(featured.date) + "</time>" +
+            "<span>·</span><span>" + featured.readTime + " min read</span>" +
+          "</div>" +
+          '<div class="fc-actions"><a class="btn btn-accent" href="' + articleUrl(featured.slug) + '">Read the full story →</a></div>' +
+        "</div>";
     }
 
-    const sections = document.getElementById("categorySections");
-    if (sections) {
-      sections.innerHTML = CATEGORIES.filter(function (c) { return c.slug !== "blog"; }).map(function (c) {
-        const items = articlesByCategory(c.slug);
-        if (!items.length) return "";
-        return (
-          '<div style="margin-bottom:44px">' +
-            '<div class="section-head" style="margin-bottom:20px">' +
-              "<h2 style='font-size:1.5rem'>" + esc(c.name) + "</h2>" +
-              '<a class="section-link" href="' + categoryUrl(c.slug) + '">View all →</a>' +
-            "</div>" +
-            '<div class="article-grid cols-2">' + items.slice(0, 4).map(articleCard).join("") + "</div>" +
-          "</div>"
-        );
-      }).join("");
+    // Hero stat counters
+    const stats = document.getElementById("heroStats");
+    if (stats) {
+      const tagCount = new Set();
+      ARTICLES.forEach(function (a) {
+        a.tags.forEach(function (t) { tagCount.add(t.toLowerCase()); });
+      });
+      stats.innerHTML =
+        '<div class="stat"><strong data-count="' + ARTICLES.length + '">0</strong><span>Articles</span></div>' +
+        '<div class="stat"><strong data-count="' + CATEGORIES.length + '">0</strong><span>Sections</span></div>' +
+        '<div class="stat"><strong data-count="' + tagCount.size + '">0</strong><span>Topics tagged</span></div>' +
+        '<div class="stat"><strong>100%</strong><span>Free to read</span></div>';
+
+      if ("IntersectionObserver" in window &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.querySelectorAll("[data-count]").forEach(animateCount);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.4 });
+        io.observe(stats);
+      } else {
+        stats.querySelectorAll("[data-count]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-count");
+        });
+      }
     }
+
+    // Section cards
+    const catCards = document.getElementById("catCards");
+    if (catCards) catCards.innerHTML = CATEGORIES.map(catCard).join("");
+
+    // Insights list — latest stories, featured excluded
+    const insightList = document.getElementById("insightList");
+    if (insightList) {
+      const items = ARTICLES.filter(function (a) { return a.slug !== featured.slug; })
+        .sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 6);
+      insightList.innerHTML = items.map(insightRow).join("");
+    }
+
+    // Writers
+    const writerRow = document.getElementById("writerRow");
+    if (writerRow) writerRow.innerHTML = AUTHORS.map(writerCard).join("");
   }
 
   /* ---------- Article page ---------- */
@@ -367,7 +424,7 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     var targets = document.querySelectorAll(
-      ".section, .article-grid, .blog-grid, .page-hero, .newsletter, .article-header, .article-cover, .article-body-content, .cat-chips, .contact-grid"
+      ".section, .article-grid, .blog-grid, .page-hero, .newsletter, .article-header, .article-cover, .article-body-content, .cat-chips, .contact-grid, .cat-card, .insight-row, .writer-card, .featured-card"
     );
     if (!targets.length) return;
 
@@ -396,7 +453,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initChrome();
     initNewsletter();
-    if (document.getElementById("heroTitle")) initHome();
+    if (document.getElementById("featuredCard")) initHome();
     if (document.querySelector(".article-wrap")) initArticle();
     if (document.getElementById("catGrid")) initCategory();
     if (document.getElementById("searchGrid")) initSearch();
