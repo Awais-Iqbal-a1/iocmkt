@@ -57,6 +57,28 @@
     );
   }
 
+  function blogItem(article) {
+    return (
+      '<article class="blog-item">' +
+        '<a class="blog-thumb" href="' + articleUrl(article.slug) + '" aria-label="' + esc(article.title) + '">' +
+          (article.thumb || "📰") +
+        "</a>" +
+        "<div>" +
+          '<span class="blog-tag">IOCMKT Blog</span>' +
+          "<h3><a href=\"" + articleUrl(article.slug) + '">' + esc(article.title) + "</a></h3>" +
+          "<p>" + esc(article.excerpt) + "</p>" +
+          '<div class="article-meta">' +
+            '<span class="author">' + esc(authorName(article.author)) + "</span>" +
+            "<span>·</span>" +
+            "<time>" + formatDate(article.date) + "</time>" +
+            "<span>·</span>" +
+            "<span>" + article.readTime + " min read</span>" +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
   /* ---------- Global chrome ---------- */
 
   function initChrome() {
@@ -139,6 +161,19 @@
       e.preventDefault();
       if (input && input.value.trim()) window.location.href = "search.html?q=" + encodeURIComponent(input.value.trim());
     });
+
+    // Tricolor scroll progress bar
+    const progress = document.getElementById("scrollProgress");
+    if (progress) {
+      const updateProgress = function () {
+        const el = document.documentElement;
+        const max = el.scrollHeight - el.clientHeight;
+        progress.style.width = (max > 0 ? (el.scrollTop / max) * 100 : 0) + "%";
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
+    }
   }
 
   /* ---------- Homepage ---------- */
@@ -173,9 +208,16 @@
     const grid = document.getElementById("latestGrid");
     if (grid) grid.innerHTML = latest.map(articleCard).join("");
 
+    const blogGrid = document.getElementById("blogGrid");
+    if (blogGrid) {
+      const posts = articlesByCategory("blog")
+        .slice().sort(function (a, b) { return b.date.localeCompare(a.date); }).slice(0, 4);
+      blogGrid.innerHTML = posts.map(blogItem).join("");
+    }
+
     const sections = document.getElementById("categorySections");
     if (sections) {
-      sections.innerHTML = CATEGORIES.map(function (c) {
+      sections.innerHTML = CATEGORIES.filter(function (c) { return c.slug !== "blog"; }).map(function (c) {
         const items = articlesByCategory(c.slug);
         if (!items.length) return "";
         return (
@@ -325,7 +367,7 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     var targets = document.querySelectorAll(
-      ".section, .article-grid, .page-hero, .newsletter, .article-header, .article-cover, .article-body-content, .cat-chips"
+      ".section, .article-grid, .blog-grid, .page-hero, .newsletter, .article-header, .article-cover, .article-body-content, .cat-chips, .contact-grid"
     );
     if (!targets.length) return;
 

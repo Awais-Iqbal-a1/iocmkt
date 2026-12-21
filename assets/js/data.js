@@ -407,6 +407,75 @@ const ARTICLES = [
       <p>We update articles when facts change. If you spot an error, tell us — corrections are part of the job.</p>
     `,
   },
+  {
+    slug: "how-to-check-lpg-subsidy-status-online",
+    title: "How to Check Your LPG Subsidy Status Online: A Step-by-Step Guide",
+    excerpt: "Waiting for your gas subsidy? Here is how to track DBTL credit, booking status and delivery updates through official channels.",
+    category: "blog",
+    author: "iocmkt",
+    date: "2026-12-18",
+    readTime: 6,
+    tags: ["LPG subsidy", "DBTL", "Indane", "guide"],
+    thumb: "📲",
+    content: `
+      <p>Every month, millions of Indian households receive an LPG subsidy under the Direct Benefit Transfer of LPG (DBTL) scheme. If you have ever wondered whether your subsidy has been credited, this guide walks you through every official way to check.</p>
+      <h2>What is the LPG subsidy?</h2>
+      <p>The LPG subsidy is a government benefit that reduces the effective price of cooking gas for eligible domestic consumers. Under DBTL, the subsidy amount is transferred directly to the bank account linked to your LPG consumer number — you pay the full cylinder price at booking and the subsidy lands in your account later.</p>
+      <h2>Ways to check your subsidy status</h2>
+      <h3>1. Check your bank account</h3>
+      <p>The most reliable method. Log in to net banking or open your bank's mobile app and look for a credit with a description mentioning LPG, DBTL or PAHAL. Subsidy credits usually appear within a few days of cylinder delivery.</p>
+      <h3>2. Use the IVRS helpline</h3>
+      <p>Registered consumers can call the oil company's helpline from their linked mobile number to hear booking, delivery and subsidy status updates in their preferred language.</p>
+      <h3>3. Visit your LPG distributor</h3>
+      <p>Your local Indane or gas agency can print your account statement showing bookings, deliveries and subsidy transactions. Carry your consumer number or registered mobile.</p>
+      <h3>4. Official websites and apps</h3>
+      <p>Oil marketing companies run consumer portals where you can register your LPG ID and track refill status. Avoid third-party apps that ask for your OTP or PIN.</p>
+      <h2>Common reasons subsidy is delayed</h2>
+      <ul>
+        <li>Your bank account is not seeded with Aadhaar (DBTL requires seeding)</li>
+        <li>The cylinder was booked but not yet delivered</li>
+        <li>Your consumer number and bank account details do not match</li>
+        <li>A technical delay at the oil company's end — usually resolves in days</li>
+      </ul>
+      <h2>Stay safe from fake subsidy messages</h2>
+      <p>Never share your OTP, PIN or banking password on the phone. Genuine agencies never ask for payment to "release" a subsidy. If a message pressures you to act quickly or click a link, verify it through your distributor or official helpline first.</p>
+    `,
+  },
+  {
+    slug: "iocmkt-sms-sender-id-prefix-letters",
+    title: "IOCMKT SMS Sender ID: What the Prefix Letters Actually Mean",
+    excerpt: "Noticed letters like DL, AD or MN before IOCMKT in an SMS? Here is what those prefixes indicate — and what they do not.",
+    category: "blog",
+    author: "iocmkt",
+    date: "2026-12-15",
+    readTime: 5,
+    tags: ["IOCMKT", "SMS", "sender ID", "scam alert"],
+    thumb: "📩",
+    content: `
+      <p>If you follow LPG-related messages closely, you may have noticed that IOCMKT sometimes appears with extra letters in front — like DLIOCMKT or ADIOCMKT. These prefixes confuse a lot of people, so here is a clear explanation.</p>
+      <h2>What is a sender ID?</h2>
+      <p>An SMS sender ID is the name that appears instead of a phone number when you receive a text. In India, sender IDs are registered and regulated — businesses cannot freely impersonate any name, but the same brand can appear through multiple registered routes.</p>
+      <h2>Why do prefixes appear before IOCMKT?</h2>
+      <p>The letters before IOCMKT are typically routing or registration prefixes used by telecom operators and messaging gateways. They help identify which channel or circle a message traveled through.</p>
+      <p>Common interpretations include:</p>
+      <ul>
+        <li><strong>Circle or route codes</strong> — indicating the telecom circle handling the message</li>
+        <li><strong>Aggregator prefixes</strong> — added by the SMS gateway used for bulk delivery</li>
+        <li><strong>Service identifiers</strong> — distinguishing transactional messages from promotional ones</li>
+      </ul>
+      <h2>Important: a prefix does not prove authenticity</h2>
+      <p>This is the part most people miss. Seeing IOCMKT — with or without a prefix — only tells you the sender ID was registered under that name. It does <em>not</em> guarantee the message content is genuine, and scammers have historically exploited familiar-looking sender IDs.</p>
+      <p>Always judge a message by its content and verify through official channels:</p>
+      <ul>
+        <li>Do not click links or download attachments from unexpected SMS</li>
+        <li>Never share OTPs, PINs or passwords — no legitimate service asks for them</li>
+        <li>Cross-check booking or subsidy status on the official portal or with your distributor</li>
+        <li>Report suspicious messages to your telecom operator or on the Chakshu portal</li>
+      </ul>
+      <h2>Quick checklist before you trust an IOCMKT SMS</h2>
+      <p>Ask yourself: did I recently book a cylinder? Does the message match my actual transaction? Is it asking for money or personal details? If the answer to the last question is yes, verify before acting — every single time.</p>
+    `,
+  },
 ];
 
 /* ---------- Helpers ---------- */

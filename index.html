@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <!-- ===== Top bar ===== -->
   <div class="topbar">
@@ -78,6 +79,20 @@
         <span class="fuel-drop drop-1">⛽</span>
         <span class="fuel-drop drop-2">🛢️</span>
         <span class="fuel-drop drop-3">⚡</span>
+        <div class="flag-wrap">
+          <svg viewBox="0 0 140 100" class="flag-svg" role="img" aria-label="Indian flag">
+            <line x1="22" y1="8" x2="22" y2="92" stroke="#8a6a45" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="22" cy="6" r="3.5" fill="#d4a24e"/>
+            <g class="flag-cloth">
+              <rect x="22" y="10" width="110" height="26" fill="#FF9933"/>
+              <rect x="22" y="36" width="110" height="26" fill="#ffffff" stroke="#e3e0d8" stroke-width="0.5"/>
+              <rect x="22" y="62" width="110" height="26" fill="#138808"/>
+              <circle cx="77" cy="49" r="10.5" fill="none" stroke="#000080" stroke-width="1.7"/>
+              <circle cx="77" cy="49" r="10.5" fill="none" stroke="#000080" stroke-width="1.7" stroke-dasharray="1.8 4.6"/>
+              <circle cx="77" cy="49" r="2.4" fill="#000080"/>
+            </g>
+          </svg>
+        </div>
       </div>
       <div class="container">
         <div class="hero-inner">
@@ -119,6 +134,20 @@
           <a class="section-link" href="category.html">View all →</a>
         </div>
         <div class="article-grid" id="latestGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Blog / Explainers ===== -->
+    <section class="section" id="blog" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">From the desk</span>
+            <h2>IOCMKT Blog</h2>
+          </div>
+          <a class="section-link" href="category.html?cat=blog">View all →</a>
+        </div>
+        <div class="blog-grid" id="blogGrid"></div>
       </div>
     </section>
 
